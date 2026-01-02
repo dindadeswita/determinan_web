@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hitung Determinan</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f3d9ff, #ffd6e8);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 25px 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 320px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #8e44ad;
+        }
+
+        label {
+            color: #6a1b9a;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #d1a3ff;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hitung {
+            background-color: #c77dff;
+            color: white;
+        }
+
+        .reset {
+            background-color: #ff8fab;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        #hasil {
+            margin-top: 15px;
+            color: #6a1b9a;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Perhitungan Determinan</h2>
+
+    <label>Nilai A :</label>
+    <input type="number" id="a">
+
+    <label>Nilai B :</label>
+    <input type="number" id="b">
+
+    <label>Nilai C :</label>
+    <input type="number" id="c">
+
+    <button class="btn hitung" onclick="hitungDeterminanan()">Hitung</button>
+    <button class="btn reset" onclick="resetForm()">Reset</button>
+
+    <p id="hasil"></p>
+</div>
+
+<script>
+function hitungDeterminanan() {
+    let A = parseFloat(document.getElementById("a").value);
+    let B = parseFloat(document.getElementById("b").value);
+    let C = parseFloat(document.getElementById("c").value);
+
+    let D = (B * B) - (4 * A * C);
+    let keterangan = "";
+
+    if (D > 0) {
+        keterangan = "Determinanan lebih dari nol (di atas garis kurva)";
+    } else if (D === 0) {
+        keterangan = "Determinanan sama dengan nol (di garis kurva)";
+    } else {
+        keterangan = "Determinanan kurang dari nol (di bawah garis kurva)";
+    }
+
+    document.getElementById("hasil").innerHTML =
+        "Nilai Determinan = " + D + "<br>" + keterangan;
+}
+
+function resetForm() {
+    document.getElementById("a").value = "";
+    document.getElementById("b").value = "";
+    document.getElementById("c").value = "";
+    document.getElementById("hasil").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
